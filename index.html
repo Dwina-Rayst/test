@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>춤추는 곰</title>
+<style>
+  :root{
+    --honey:#E8A33D;
+    --honey-dark:#C97F1E;
+    --forest:#2F3B2A;
+    --forest-deep:#1B2417;
+    --cream:#FBF3E3;
+    --fur:#8B5A2B;
+    --fur-dark:#6E4520;
+    --nose:#3B2417;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+  }
+
+  body{
+    background: radial-gradient(circle at 50% 20%, var(--forest) 0%, var(--forest-deep) 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', 'Apple SD Gothic Neo', sans-serif;
+    position: relative;
+  }
+
+  /* 반짝이는 배경 별 */
+  .sparkle{
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--honey);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%, 100% { opacity: 0.15; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.6); }
+  }
+
+  h1{
+    color: var(--cream);
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    letter-spacing: 0.06em;
+    margin: 0 0 8px;
+    text-align: center;
+  }
+
+  .subtitle{
+    color: var(--honey);
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0.85;
+  }
+
+  .stage{
+    position: relative;
+    width: 260px;
+    height: 300px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  /* 그림자 */
+  .shadow{
+    position: absolute;
+    bottom: 8px;
+    width: 130px;
+    height: 22px;
+    background: rgba(0,0,0,0.45);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: shadow-pulse 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes shadow-pulse{
+    from { transform: scaleX(1); opacity: 0.45; }
+    to   { transform: scaleX(0.8); opacity: 0.3; }
+  }
+
+  .bear{
+    position: relative;
+    width: 160px;
+    height: 220px;
+    animation: sway 0.6s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+  @keyframes sway{
+    from { transform: rotate(-8deg) translateY(0); }
+    to   { transform: rotate(8deg) translateY(-14px); }
+  }
+
+  .ear{
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background: var(--fur);
+    border-radius: 50%;
+    top: -6px;
+    border: 4px solid var(--fur-dark);
+  }
+  .ear.left{ left: 6px; }
+  .ear.right{ right: 6px; }
+  .ear::after{
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: var(--nose);
+    opacity: 0.35;
+    border-radius: 50%;
+    top: 9px;
+    left: 9px;
+  }
+
+  .head{
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 82px;
+    background: var(--fur);
+    border-radius: 46% 46% 42% 42%;
+    border: 4px solid var(--fur-dark);
+    animation: nod 0.6s ease-in-out infinite alternate;
+    z-index: 3;
+  }
+  @keyframes nod{
+    from { transform: translateX(-50%) rotate(-6deg); }
+    to   { transform: translateX(-50%) rotate(6deg); }
+  }
+
+  .muzzle{
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 34px;
+    background: var(--cream);
+    border-radius: 50%;
+  }
+  .nose{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 12px;
+    background: var(--nose);
+    border-radius: 50%;
+  }
+  .eye{
+    position: absolute;
+    top: 26px;
+    width: 8px;
+    height: 8px;
+    background: var(--nose);
+    border-radius: 50%;
+  }
+  .eye.left{ left: 22px; }
+  .eye.right{ right: 22px; }
+
+  .body{
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 108px;
+    height: 100px;
+    background: var(--fur);
+    border-radius: 45% 45% 55% 55%;
+    border: 4px solid var(--fur-dark);
+    z-index: 2;
+  }
+  .belly{
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: var(--cream);
+    border-radius: 50%;
+  }
+
+  .arm{
+    position: absolute;
+    top: 90px;
+    width: 26px;
+    height: 68px;
+    background: var(--fur);
+    border: 4px solid var(--fur-dark);
+    border-radius: 20px;
+    z-index: 1;
+    transform-origin: top center;
+  }
+  .arm.left{
+    left: -8px;
+    animation: wave-left 0.6s ease-in-out infinite alternate;
+  }
+  .arm.right{
+    right: -8px;
+    animation: wave-right 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes wave-left{
+    from { transform: rotate(-30deg); }
+    to   { transform: rotate(50deg); }
+  }
+  @keyframes wave-right{
+    from { transform: rotate(30deg); }
+    to   { transform: rotate(-50deg); }
+  }
+
+  .leg{
+    position: absolute;
+    top: 168px;
+    width: 32px;
+    height: 44px;
+    background: var(--fur);
+    border: 4px solid var(--fur-dark);
+    border-radius: 16px;
+    transform-origin: top center;
+  }
+  .leg.left{
+    left: 24px;
+    animation: kick-left 0.6s ease-in-out infinite alternate;
+  }
+  .leg.right{
+    right: 24px;
+    animation: kick-right 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes kick-left{
+    from { transform: rotate(14deg); }
+    to   { transform: rotate(-14deg); }
+  }
+  @keyframes kick-right{
+    from { transform: rotate(-14deg); }
+    to   { transform: rotate(14deg); }
+  }
+
+  .note{
+    position: absolute;
+    color: var(--honey);
+    font-size: 1.4rem;
+    opacity: 0;
+    animation: float-note 1.8s ease-in infinite;
+    pointer-events: none;
+  }
+  .note.n1{ top: 20px; left: -20px; animation-delay: 0s; }
+  .note.n2{ top: 10px; right: -24px; animation-delay: 0.6s; }
+  .note.n3{ top: 40px; left: 50%; animation-delay: 1.2s; }
+  @keyframes float-note{
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+    15%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-70px) rotate(20deg); }
+  }
+
+  .controls{
+    margin-top: 36px;
+    display: flex;
+    gap: 12px;
+  }
+
+  button{
+    background: var(--honey);
+    color: var(--forest-deep);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  button:hover{
+    background: var(--honey-dark);
+    transform: translateY(-2px);
+  }
+  button:active{
+    transform: translateY(0);
+  }
+  button:focus-visible{
+    outline: 3px solid var(--cream);
+    outline-offset: 2px;
+  }
+
+  .bear.fast{ animation-duration: 0.28s; }
+  .bear.fast .head{ animation-duration: 0.28s; }
+  .bear.fast .arm.left{ animation-duration: 0.28s; }
+  .bear.fast .arm.right{ animation-duration: 0.28s; }
+  .bear.fast .leg.left{ animation-duration: 0.28s; }
+  .bear.fast .leg.right{ animation-duration: 0.28s; }
+
+  @media (prefers-reduced-motion: reduce){
+    .bear, .head, .arm, .leg, .shadow, .note, .sparkle{
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>🐻 곰이 춤을 춰요</h1>
+<p class="subtitle">Dancing Bear</p>
+
+<div class="stage">
+  <div class="shadow"></div>
+  <div class="bear" id="bear">
+    <div class="note n1">♪</div>
+    <div class="note n2">♫</div>
+    <div class="note n3">♪</div>
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="muzzle"></div>
+      <div class="nose"></div>
+    </div>
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="body">
+      <div class="belly"></div>
+    </div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="speedBtn">더 빨리! 🎵</button>
+</div>
+
+<script>
+  const bear = document.getElementById('bear');
+  const speedBtn = document.getElementById('speedBtn');
+  let fast = false;
+
+  speedBtn.addEventListener('click', () => {
+    fast = !fast;
+    bear.classList.toggle('fast', fast);
+    speedBtn.textContent = fast ? '천천히 🐢' : '더 빨리! 🎵';
+  });
+
+  // 배경 반짝이 생성
+  const body = document.body;
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 2) + 's';
+    body.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
